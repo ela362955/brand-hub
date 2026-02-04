@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge Page 3</title>
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 20mm;
+            margin: 10mm auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            page-break-after: always;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header img {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d35400;
+            margin: 10px 0 20px 0;
+            border-bottom: 2px dashed #f39c12;
+            padding-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            font-size: 18px;
+            flex-grow: 1;
+        }
+
+        .checklist li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fffdf0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ffeebb;
+        }
+
+        .checkbox {
+            width: 25px;
+            height: 25px;
+            border: 2px solid #e67e22;
+            border-radius: 5px;
+            margin-right: 15px;
+            display: inline-block;
+            background: white;
+        }
+
+        .page-number {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .category-tag {
+            background-color: #f39c12;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    
+        body { background: white; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .page { margin: 0; box-shadow: none; border: 1px solid #eee; } 
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <img src="header_3.png" alt="Reading">
+            <div class="title">陪孩子完成100個挑戰 (21-30)</div>
+        </div>
+        <ul class="checklist">
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 陪孩子一起畫畫、閱讀或寫作業
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 陪孩子一起制定遊玩或學習計畫
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 睡前唱催眠曲
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 互相透過「傳聲筒」說悄悄話
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 給孩子講睡前故事📕
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 給孩子講我們小時候的故事
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 讓孩子幫媽媽疊衣服，收衣服
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 請孩子幫媽媽拿快遞，拿外送
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 一個月一次家庭大掃除，孩子也要參與🧹
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">陪伴</span> 養一隻小寵物，陪孩子一起長大
+            </li>
+        </ul>
+        <div class="page-number">Page 3 / 10</div></div>
+</body>
+</html>

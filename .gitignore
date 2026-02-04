@@ -1,0 +1,48 @@
+# Dependencies
+**/node_modules
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Environment variables
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Huge Asset Folders & Backups (Excluded from Repo)
+facebook-*
+🔮 靈域共創局/
+📦 網站改版前備份_Vite前/
+reference_material/
+extra_assets/
+backups/
+*.zip
+*.rar
+*.mp4
+*.mov

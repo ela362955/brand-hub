@@ -1,0 +1,172 @@
+/**
+ * 靈魂根源多維度測驗 - Forminator 自訂 CSS (Brand: Soul Light)
+ * 品牌色：靈魂奶白 #F6F4EF | 靈性粉金 #F8C1BF | 靈魂光紫 #CBD9FC
+ */
+
+/* 1. 表單容器：極致乾淨、透氣的奶白色玻璃卡片 */
+.forminator-ui.forminator-custom-form {
+    background: rgba(255, 255, 255, 0.6) !important;
+    /* 白色半透明 */
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    border-radius: 30px !important;
+    padding: 60px 40px !important;
+    box-shadow: 0 20px 60px rgba(230, 211, 163, 0.15) !important;
+    /* 柔霧金陰影 */
+    font-family: 'Outfit', sans-serif !important;
+    max-width: 800px;
+    margin: 40px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 頂部裝飾條 (Rose Gold) */
+.forminator-ui.forminator-custom-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #F8C1BF, #CBD9FC);
+}
+
+/* 2. 題目文字：深暖灰，溫柔從容 */
+.forminator-ui .forminator-question-label,
+.forminator-ui h2,
+.forminator-ui h3 {
+    color: #5A4A4A !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin-bottom: 40px !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* 3. 選項按鈕：靈性粉金的互動 */
+.forminator-ui .forminator-radio {
+    margin-bottom: 15px !important;
+}
+
+/* 隱藏原生 Radio */
+.forminator-ui input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    z-index: -1;
+}
+
+.forminator-ui .forminator-radio .forminator-radio-label {
+    display: block !important;
+    background: #FFFFFF !important;
+    /* 純白底 */
+    border: 1px solid #E6D3A3 !important;
+    /* 柔霧金邊框 */
+    color: #8E8E8E !important;
+    /* 靜謐灰文字 */
+    padding: 20px 30px !important;
+    border-radius: 16px !important;
+    font-size: 1.1rem !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Hover 效果：微微上浮，邊框變粉金 */
+.forminator-ui .forminator-radio:hover .forminator-radio-label {
+    border-color: #F8C1BF !important;
+    background: #FFFCFC !important;
+    transform: translateY(-2px);
+    color: #5A4A4A !important;
+}
+
+/* Selected 選中狀態：靈性粉金填滿，白色文字 */
+.forminator-ui .forminator-radio input:checked+.forminator-radio-label {
+    background: #F8C1BF !important;
+    /* 靈性粉金 */
+    border-color: #F8C1BF !important;
+    color: #5A4A4A !important;
+    /* 深暖灰 (對比更柔和，比純白好讀) */
+    font-weight: 700 !important;
+    box-shadow: 0 10px 20px rgba(248, 193, 191, 0.4) !important;
+    transform: scale(1.02);
+}
+
+/* 4. 按鈕 (Next/Submit)：靈性粉金 CTA */
+.forminator-ui .forminator-button-next,
+.forminator-ui .forminator-button-submit {
+    background: #F8C1BF !important;
+    color: #5A4A4A !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    padding: 15px 50px !important;
+    border-radius: 50px !important;
+    border: 2px solid #FFFFFF !important;
+    /* 白色內描邊增加層次 */
+    box-shadow: 0 10px 25px rgba(248, 193, 191, 0.5) !important;
+    width: 100% !important;
+    margin-top: 30px !important;
+    transition: all 0.3s ease !important;
+}
+
+.forminator-ui .forminator-button-next:hover,
+.forminator-ui .forminator-button-submit:hover {
+    transform: translateY(-2px);
+    background: #fbcfe8 !important;
+    /* 亮一點 */
+    box-shadow: 0 15px 35px rgba(248, 193, 191, 0.7) !important;
+}
+
+/* 上一步按鈕 */
+.forminator-ui .forminator-button-back {
+    color: #8E8E8E !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin-top: 10px !important;
+    font-size: 0.9rem !important;
+}
+
+/* 5. 分頁進度條 */
+.forminator-ui .forminator-pagination-progress {
+    margin-bottom: 40px !important;
+}
+
+.forminator-ui .forminator-progress-bar-container {
+    background: #EFECE5 !important;
+    /* 稍微深一點的奶白 */
+    border-radius: 10px !important;
+    height: 6px !important;
+}
+
+.forminator-ui .forminator-progress-bar {
+    background: linear-gradient(90deg, #F8C1BF, #CBD9FC) !important;
+    /* 粉金到光紫 */
+    border-radius: 10px !important;
+}
+
+.forminator-ui .forminator-progress-label {
+    color: #8E8E8E !important;
+    font-size: 0.9rem !important;
+    margin-top: 8px !important;
+}
+
+/* 6. 輸入框 (如果有填空題) */
+.forminator-ui .forminator-input {
+    background: #FFFFFF !important;
+    border: 1px solid #E6D3A3 !important;
+    color: #5A4A4A !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+}
+
+/* 手機版優化 */
+@media screen and (max-width: 768px) {
+    .forminator-ui.forminator-custom-form {
+        padding: 30px 20px !important;
+    }
+
+    .forminator-ui .forminator-question-label {
+        font-size: 1.5rem !important;
+    }
+}

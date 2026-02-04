@@ -1,0 +1,44 @@
+<script>
+    jQuery(document).ready(function ($) {
+        // 設定您的結果頁面網址 (請修改這裡！)
+        const RESULT_PAGE_URL = "https://l2-mirror-crown.com/result-page/";
+
+        // 監聽 Forminator 測驗提交成功事件
+        $(document).on('forminator:quiz:submit:success', function (e, formData) {
+            console.log('Quiz submitted successfully! Processing...', formData);
+
+            // 1. 抓取所有選中的答案
+            const captured = [];
+            // 針對 Knowledge Quiz 或 Personality Quiz 通用的抓取法
+            $('.forminator-radio input:checked').each(function () {
+                let v = $(this).val();
+
+                // 嘗試轉換為數字 (假設 value 是 1-5)
+                let num = parseInt(v);
+
+                // 如果 value 是文字 (例如 "非常不同意")，則需對照
+                // 注意：這裡是根據您的測驗題目選項設定
+                if (isNaN(num)) {
+                    const map = {
+                        "非常不同意": 1, "不同意": 2, "普通": 3, "同意": 4, "非常同意": 5
+                    };
+                    // 如果找不到對應，就預設給 3 分，避免錯誤
+                    num = map[v] || 3;
+                }
+                captured.push(num);
+            });
+
+            console.log("Captured Answers:", captured);
+
+            // 2. 儲存到 localStorage
+            if (captured.length > 0) {
+                localStorage.setItem('soul_quiz_answers', JSON.stringify(captured));
+            }
+
+            // 3. 強制跳轉頁面 (延遲 1 秒讓使用者看到勾勾)
+            setTimeout(function () {
+                window.location.href = RESULT_PAGE_URL;
+            }, 1000);
+        });
+    });
+</script>

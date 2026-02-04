@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>靈魂根源測驗結果頁面 (預覽)</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="result-page.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Mock Navigation for Preview */
+        .preview-nav {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="preview-nav">
+        預覽模式：已隨機生成 45 題答案進行模擬
+    </div>
+
+    <!-- Main Content Mirroring template-result.php -->
+    <div class="container" style="margin-top: 60px;">
+        <header>
+            <h1>靈魂根源 · 多維度測驗結果</h1>
+            <p class="subtitle">探索你的靈魂藍圖與天賦能量</p>
+        </header>
+
+        <div class="result-panel">
+            <div class="visual-section">
+                <div class="chart-container">
+                    <canvas id="soulRadarChart"></canvas>
+                </div>
+                <!-- Placeholder for dynamic element image -->
+                <img id="result-element-image" class="element-image"
+                    src="https://via.placeholder.com/200/000000/FFFFFF/?text=Element+Image" alt="Element">
+            </div>
+
+            <div class="content-section">
+                <span id="role-element-badge" class="role-badge">分析中...</span>
+                <h2 id="result-role-name" class="role-name">正在計算...</h2>
+                <h3 id="result-role-title" class="role-title"></h3>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-label">✨ 天賦祝福</span>
+                        <p id="result-blessing" class="info-text"></p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">🚀 職業方向</span>
+                        <p id="result-career" class="info-text"></p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">🌑 陰影挑戰</span>
+                        <p id="result-shadow" class="info-text"></p>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">💰 財富密碼</span>
+                        <p id="result-wealth" class="info-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-section">
+            <h3 class="story-title">您的靈魂旅程敘事</h3>
+            <div id="soul-story-content" class="story-content">
+                <p>正在讀取您的靈魂紀錄...</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <a href="#" class="btn-glow">預約深度靈魂解讀</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="靈魂資料.js"></script>
+    <script src="result-page.js"></script>
+    <script>
+        // Force Debug Mode for Preview
+        // Manually trigger processing with random scores if not triggered automatically
+        setTimeout(() => {
+            const mockAnswers = Array(45).fill(0).map(() => Math.floor(Math.random() * 5) + 1);
+            console.log("Generating mock answers for preview:", mockAnswers);
+            processResults(mockAnswers);
+        }, 500);
+    </script>
+</body>
+
+</html>

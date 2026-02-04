@@ -1,0 +1,25 @@
+{
+  "page": "Quiz",
+  "description": "45-question assessment to determine soul archetype",
+  "structure": {
+    "totalQuestions": 45,
+    "questionsPerPage": 3,
+    "scale": "1-5 Likert Scale"
+  },
+  "scoring": {
+    "elements": ["red_eagle", "wind_voice", "mystic_deer", "thunder_horn", "star_fox"],
+    "subMetrics": ["self_awakening", "social_impact", "innovation"],
+    "logic": "Sum of scores for each category. Opposite roles get bonus points for low scores."
+  },
+  "output": {
+    "soulId": "Unique encoded string (e.g., King-8X92)",
+    "dominantRole": "Highest scoring archetype",
+    "radarData": "Detailed scores for 5 elements",
+    "subMetricData": "Detailed scores for 3 sub-dimensions"
+  },
+  "features": {
+    "audio": "Background music and sound effects",
+    "progress": "Visual progress bar",
+    "validation": "Prevents skipping questions"
+  }
+}

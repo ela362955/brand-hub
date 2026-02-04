@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>靈魂根源多維度測驗 | Soul Root Multi-dimensional Test</title>
+    <link rel="stylesheet" href="測驗樣式.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Noto+Serif+TC:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- 背景動態光影 -->
+    <div class="background-glow"></div>
+
+    <div class="container">
+
+        <!-- 1. Welcome Screen -->
+        <header id="welcome-screen" class="screen active">
+            <h1 class="main-title">靈魂根源多維度測驗</h1>
+            <p class="subtitle">探索你的五大根能量，看見 2026 最真實的自己</p>
+
+            <div class="intro-card">
+                <p>人來到這世上，天賦與欠缺並存。<br>這不是一個定義你的標籤，而是一張指引你的地圖。</p>
+                <p>透過 **20 道情境題**，我們將分析你的：</p>
+                <ul class="feature-list">
+                    <li>🔥 **赤鷹** (行動與開創)</li>
+                    <li>🌀 **風語** (表達與流動)</li>
+                    <li>🌿 **玄鹿** (滋養與守護)</li>
+                    <li>🦊 **星狐** (智慧與安定)</li>
+                    <li>⚡ **雷角** (蛻變與改革)</li>
+                </ul>
+            </div>
+
+            <button id="start-btn" class="primary-btn">開始探索靈魂旅程</button>
+        </header>
+
+        <!-- 2. Quiz Screen -->
+        <main id="quiz-screen" class="screen hidden">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question-idx">Question <span id="current-q">1</span> / <span id="total-q"></span></div>
+
+            <div class="question-card">
+                <h2 id="question-text" class="question-text">題目載入中...</h2>
+
+                <div class="options-container">
+                    <div class="option-labels">
+                        <span>非常不符合</span>
+                        <span>非常符合</span>
+                    </div>
+                    <div class="scale-options">
+                        <button class="scale-btn" data-score="1">1</button>
+                        <button class="scale-btn" data-score="2">2</button>
+                        <button class="scale-btn" data-score="3">3</button>
+                        <button class="scale-btn" data-score="4">4</button>
+                        <button class="scale-btn" data-score="5">5</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Loading Screen -->
+        <div id="loading-screen" class="screen hidden">
+            <div class="spinner"></div>
+            <p>正在連結靈魂根源...</p>
+        </div>
+
+        <!-- 4. Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <h2 class="result-header">您的靈魂原動力圖表</h2>
+
+            <!-- Radar Chart Container -->
+            <div class="chart-container">
+                <canvas id="soulRadarChart"></canvas>
+            </div>
+
+            <!-- Primary Role Card -->
+            <div id="role-result-card" class="role-card">
+                <div class="role-header">
+                    <div class="role-badge" id="role-element-badge">Element</div>
+                    <h3 class="role-title" id="role-name">角色名稱</h3>
+                    <p class="role-subtitle" id="role-title">角色稱號</p>
+                </div>
+
+                <div class="role-body">
+                    <div class="blessing-box">
+                        <p class="blessing-text" id="role-blessing">靈魂祝福文案...</p>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <h4>⚔️ 天賦優勢</h4>
+                            <p id="role-career">適合的事業與優勢...</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>🌑 潛在盲點</h4>
+                            <p id="role-shadow">需要注意的陰影...</p>
+                        </div>
+                        <div class="detail-item full-width">
+                            <h4>💰 財富指引</h4>
+                            <p id="role-wealth">財富來源...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <button onclick="location.reload()" class="secondary-btn">重新測驗</button>
+                <a href="#" class="primary-btn">解鎖完整靈魂藍圖</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="靈魂資料.js"></script>
+    <script src="測驗邏輯.js"></script>
+</body>
+
+</html>

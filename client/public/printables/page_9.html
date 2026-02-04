@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge Page 9</title>
+    <style>
+        
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 20mm;
+            margin: 10mm auto;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            page-break-after: always;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+
+            .page {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header img {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d35400;
+            margin: 10px 0 20px 0;
+            border-bottom: 2px dashed #f39c12;
+            padding-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            font-size: 18px;
+            flex-grow: 1;
+        }
+
+        .checklist li {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #fffdf0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #ffeebb;
+        }
+
+        .checkbox {
+            width: 25px;
+            height: 25px;
+            border: 2px solid #e67e22;
+            border-radius: 5px;
+            margin-right: 15px;
+            display: inline-block;
+            background: white;
+        }
+
+        .page-number {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .category-tag {
+            background-color: #f39c12;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    
+        body { background: white; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .page { margin: 0; box-shadow: none; border: 1px solid #eee; } 
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <img src="header_9.png" alt="Outdoors">
+            <div class="title">陪孩子完成100個挑戰 (81-90)</div>
+        </div>
+        <ul class="checklist">
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 全家一起營火晚會，一起烤肉
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 夏天買各種口味的冰🍧，一起分享
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 穿上雨靴、雨衣，去踩水坑
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 吹泡泡🫧、放風箏，享受春日時光
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 把落葉🍂花瓣🌸蒐集起來，灑向天空🍁
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 去海邊撿貝殼、做沙堡，感受海風日落
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 去露營、搭帳篷，聆聽鳥鳴蟲叫
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 去溪邊觀察小魚或餵魚🐟
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 去採摘，草莓桑葚，體驗收穫的樂趣
+            </li>
+            <li>
+                <div class="checkbox"></div><span class="category-tag">自然</span> 去餵動物，去觸摸小雞小羊，憐愛生命
+            </li>
+        </ul>
+        <div class="page-number">Page 9 / 10</div></div>
+</body>
+</html>

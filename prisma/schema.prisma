@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  password     String
+  name         String?
+  role         String   @default("user") // "admin", "franchisee", "user"
+  franchiseeId String?  @unique // e.g. "TW516"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Organization (Self-relation)
+  uplineId     Int?
+  upline       User?    @relation("Organization", fields: [uplineId], references: [id])
+  downlines    User[]   @relation("Organization")
+
+  // Sales
+  orders       Order[]   @relation("CustomerOrders") // 用戶購買的訂單
+  sales        Order[]   @relation("FranchiseeSales") // 合作講師的業績訂單
+  events       Event[]   // 講師開設的課程事件
+  enrollments  Enrollment[] @relation("StudentEnrollments") // 學員的報名紀錄
+  profile      LecturerProfile? // 講師個人檔案
+
+  // Notifications & Consultations
+  notifications          Notification[]  @relation("UserNotifications")
+  consultationsAsLecturer Consultation[] @relation("LecturerConsultations")
+  consultationsAsStudent  Consultation[] @relation("StudentConsultations")
+  availableSlots         AvailableSlot[] @relation("LecturerSlots")
+}
+
+model Content {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  body      String // Store JSON or Markdown content
+  type      String   @default("article")
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  sku         String?  @unique
+  name        String
+  description String?
+  price       Decimal  @default(0)
+  salePrice   Decimal?
+  category    String?
+  images      String   @default("[]") // JSON string of image URLs
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  status       String      @default("pending") // pending, paid, cancelled
+  total        Decimal     @default(0)
+  
+  // Relations
+  userId       Int?
+  user         User?       @relation("CustomerOrders", fields: [userId], references: [id])
+  
+  franchiseeId Int?
+  franchisee   User?       @relation("FranchiseeSales", fields: [franchiseeId], references: [id])
+  
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int      @default(1)
+  price     Decimal  @default(0) // Snapshot of price at time of purchase
+}
+
+// 行事曆事件 (課程/活動)
+model Event {
+  id                Int          @id @default(autoincrement())
+  title             String
+  description       String?
+  location          String?
+  startTime         DateTime
+  endTime           DateTime
+  eventType         String       @default("General") // "Free", "Paid"
+  status            String       @default("Open")    // "Open", "Closed"
+  requiredProductId Int?         // if set, user must have purchased this product
+  maxAttendees      Int?         // 人數限制
+  registrationDeadline DateTime? // 報名截止時間
+  imageUrl          String?      // 活動圖檔 URL
+  locationNote      String?      // 交通說明/活動提醒
+  userId            Int          // 開課講師 (主辦人)
+  user              User         @relation(fields: [userId], references: [id])
+  enrollments       Enrollment[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+// 學員報名紀錄
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  eventId    Int
+  event      Event    @relation(fields: [eventId], references: [id])
+  studentId  Int
+  student    User     @relation("StudentEnrollments", fields: [studentId], references: [id])
+  referrerId String?  // 推薦人 (講師 ID)
+  status     String   @default("Registered") // Registered, Cancelled, Attended
+  orderId    Int?     // 付費證明的訂單 ID
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// 講師個人檔案 (網站內容)
+model LecturerProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  user        User     @relation(fields: [userId], references: [id])
+  displayName String?
+  title       String?  // 專業頭銜
+  bio         String?  // 詳細介紹
+  avatarUrl   String?
+  themeColor  String?  @default("slate") // 主題色系
+  sections    String   @default("[]") // Store section data (Hero, Story, etc.) as JSON
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 通知系統
+model Notification {
+  id         Int      @id @default(autoincrement())
+  userId     Int      // 接收通知的用戶 ID (講師)
+  user       User     @relation("UserNotifications", fields: [userId], references: [id])
+  type       String   // "order", "enrollment", "consultation"
+  title      String
+  message    String
+  read       Boolean  @default(false)
+  metadata   String   @default("{}") // JSON 額外資料 (orderId, enrollmentId, etc.)
+  createdAt  DateTime @default(now())
+}
+
+// 諮詢預約
+model Consultation {
+  id          Int      @id @default(autoincrement())
+  lecturerId  Int      // 講師 ID
+  lecturer    User     @relation("LecturerConsultations", fields: [lecturerId], references: [id])
+  studentId   Int      // 學員 ID
+  student     User     @relation("StudentConsultations", fields: [studentId], references: [id])
+  type        String   // 諮詢類型名稱
+  datetime    DateTime // 預約時間
+  duration    Int      // 分鐘
+  format      String   // "online", "in-person"
+  status      String   @default("pending") // pending, confirmed, completed, cancelled
+  price       Decimal  @default(0)
+  notes       String?
+  slotId      Int?     // 關聯到 AvailableSlot
+  slot        AvailableSlot? @relation(fields: [slotId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 講師可預約時段
+model AvailableSlot {
+  id          Int      @id @default(autoincrement())
+  lecturerId  Int      // 講師 ID
+  lecturer    User     @relation("LecturerSlots", fields: [lecturerId], references: [id])
+  datetime    DateTime // 時段開始時間
+  duration    Int      @default(60) // 分鐘
+  type        String   @default("一對一諮詢") // 諮詢類型
+  price       Decimal  @default(0)
+  format      String   @default("online") // online, in-person, both
+  isBooked    Boolean  @default(false) // 是否已被預約
+  consultation Consultation[] // 關聯的預約
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

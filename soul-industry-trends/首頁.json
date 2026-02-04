@@ -1,0 +1,35 @@
+{
+  "page": "Home",
+  "description": "Landing page with hero section, totem showcase, and quiz entry point",
+  "components": [
+    {
+      "name": "Hero Section",
+      "elements": [
+        "Title: 2026 Soul Trends",
+        "Subtitle: Discover your soul archetype",
+        "Start Quiz Button",
+        "Read Report Link"
+      ]
+    },
+    {
+      "name": "Key Metrics",
+      "elements": [
+        "Growth: 300%",
+        "Users: 50M+",
+        "Apps: 120+"
+      ]
+    },
+    {
+      "name": "Totem Showcase",
+      "description": "Visual display of soul archetypes"
+    },
+    {
+      "name": "Quiz Modal",
+      "description": "Overlay for taking the quiz without leaving the page"
+    }
+  ],
+  "logic": {
+    "quizTrigger": "Clicking 'Start Quiz' opens the modal",
+    "quizCompletion": "Saves result to localStorage and redirects to /result?role={id}"
+  }
+}

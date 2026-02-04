@@ -1,0 +1,20 @@
+{
+  "page": "Compatibility",
+  "description": "Analyze relationship between two soul archetypes",
+  "inputs": {
+    "myId": "User's unique Soul ID",
+    "partnerId": "Partner's unique Soul ID"
+  },
+  "logic": {
+    "decoding": "Extract role and scores from Soul IDs",
+    "matching": "Check against predefined compatibility rules (CSV)",
+    "calculation": "Vector similarity of sub-metrics + Element interaction rules",
+    "scoring": "0-100 Compatibility Score"
+  },
+  "output": {
+    "visual": "Dual avatar display",
+    "metrics": ["Compatibility Score", "Relationship Type", "Keywords"],
+    "text": "Detailed description of interaction dynamics",
+    "download": "Generate shareable compatibility card"
+  }
+}

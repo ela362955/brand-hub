@@ -1,0 +1,273 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  password     String
+  name         String?
+  role         String   @default("user") // "admin", "franchisee", "user"
+  franchiseeId String?  @unique // e.g. "TW516"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Organization (Self-relation)
+  uplineId     Int?
+  upline       User?    @relation("Organization", fields: [uplineId], references: [id])
+  downlines    User[]   @relation("Organization")
+
+  // Sales
+  orders       Order[]   @relation("CustomerOrders") // 用戶購買的訂單
+  sales        Order[]   @relation("FranchiseeSales") // 合作講師的業績訂單
+  events       Event[]   // 講師開設的課程事件
+  enrollments  Enrollment[] @relation("StudentEnrollments") // 學員的報名紀錄
+  profile      LecturerProfile? // 講師個人檔案
+
+  // Notifications & Consultations
+  notifications          Notification[]  @relation("UserNotifications")
+  consultationsAsLecturer Consultation[] @relation("LecturerConsultations")
+  consultationsAsStudent  Consultation[] @relation("StudentConsultations")
+  availableSlots         AvailableSlot[] @relation("LecturerSlots")
+
+
+  // Co-Creator System Fields
+  level          String   @default("SEEKER") // SEEKER(尋求者), AWAKENER(喚醒者), GUIDE(引路人), MENTOR(共創導師)
+  energyPoints   Int      @default(0)        // 能量點數 (原: 學分/業績積分)
+  walletBalance  Decimal  @default(0)        // 靈魂錢包餘額 (可提領獎金)
+  lastLevelUp    DateTime?
+
+  contract       Contract? // 數位契約關聯
+  bonuses        BonusRecord[] // 獎金紀錄
+
+  // Phase 4: Mindvalley Experience Fields
+  soulProfile    String?   @default("{}") // Store JSON: { astrology, humanDesign, tags }
+}
+
+model Contract {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  user      User     @relation(fields: [userId], references: [id])
+  
+  status    String   @default("PENDING") // PENDING, SIGNED, VERIFIED
+  signedAt  DateTime?
+  pdfUrl    String?  // 簽署後的 PDF 存檔路徑
+  signature String?  // 簽名檔 (Base64 or URL)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BonusRecord {
+  id            Int      @id @default(autoincrement())
+  userId        Int      // 獎金接收者
+  user          User     @relation(fields: [userId], references: [id])
+  
+  amount        Decimal  // 金額
+  type          String   // REFERRAL(推薦), PEER(共振), MENTOR(導師), SYSTEM(系統補貼)
+  sourceOrderId Int?     // 來源訂單 (哪一筆交易產生的獎金)
+  sourceOrder   Order?   @relation(fields: [sourceOrderId], references: [id])
+  
+  status        String   @default("PENDING") // PENDING, PAID
+  description   String?  // 備註 (e.g. "來自 User A 的喚醒者晉升獎勵")
+  
+  createdAt     DateTime @default(now())
+}
+
+model Content {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  body      String // Store JSON or Markdown content
+  type      String   @default("article")
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  sku         String?  @unique
+  name        String
+  description String?
+  price       Decimal  @default(0)
+  salePrice   Decimal?
+  category    String?
+  images      String   @default("[]") // JSON string of image URLs
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  energyValue   Int      @default(0) // 購買此產品可獲得的能量點數 (用於晉升)
+  bonusValue    Decimal  @default(0) // 用於計算分潤的基數 (PV)
+
+  orderItems  OrderItem[]
+}
+
+model Order {
+  id           Int         @id @default(autoincrement())
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  status       String      @default("pending") // pending, paid, cancelled
+  total        Decimal     @default(0)
+  
+  // Relations
+  userId       Int?
+  user         User?       @relation("CustomerOrders", fields: [userId], references: [id])
+  
+  franchiseeId Int?
+  franchisee   User?       @relation("FranchiseeSales", fields: [franchiseeId], references: [id])
+  
+  
+  items        OrderItem[]
+  bonuses      BonusRecord[] // 該筆訂單產生的分潤紀錄
+}
+
+model OrderItem {
+  id        Int      @id @default(autoincrement())
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int      @default(1)
+  price     Decimal  @default(0) // Snapshot of price at time of purchase
+}
+
+// 行事曆事件 (課程/活動)
+model Event {
+  id                Int          @id @default(autoincrement())
+  title             String
+  description       String?
+  location          String?
+  startTime         DateTime
+  endTime           DateTime
+  eventType         String       @default("General") // "Free", "Paid"
+  status            String       @default("Open")    // "Open", "Closed"
+  requiredProductId Int?         // if set, user must have purchased this product
+  maxAttendees      Int?         // 人數限制
+  registrationDeadline DateTime? // 報名截止時間
+  imageUrl          String?      // 活動圖檔 URL
+  locationNote      String?      // 交通說明/活動提醒
+  userId            Int          // 開課講師 (主辦人)
+  user              User         @relation(fields: [userId], references: [id])
+  enrollments       Enrollment[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+// 學員報名紀錄
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  eventId    Int
+  event      Event    @relation(fields: [eventId], references: [id])
+  studentId  Int
+  student    User     @relation("StudentEnrollments", fields: [studentId], references: [id])
+  referrerId String?  // 推薦人 (講師 ID)
+  status     String   @default("Registered") // Registered, Cancelled, Attended
+  orderId    Int?     // 付費證明的訂單 ID
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// 講師個人檔案 (網站內容)
+model LecturerProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  user        User     @relation(fields: [userId], references: [id])
+  displayName String?
+  title       String?  // 專業頭銜
+  bio         String?  // 詳細介紹
+  avatarUrl   String?
+  themeColor  String?  @default("slate") // 主題色系
+  sections    String   @default("[]") // Store section data (Hero, Story, etc.) as JSON
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 通知系統
+model Notification {
+  id         Int      @id @default(autoincrement())
+  userId     Int      // 接收通知的用戶 ID (講師)
+  user       User     @relation("UserNotifications", fields: [userId], references: [id])
+  type       String   // "order", "enrollment", "consultation"
+  title      String
+  message    String
+  read       Boolean  @default(false)
+  metadata   String   @default("{}") // JSON 額外資料 (orderId, enrollmentId, etc.)
+  createdAt  DateTime @default(now())
+}
+
+// 諮詢預約
+model Consultation {
+  id          Int      @id @default(autoincrement())
+  lecturerId  Int      // 講師 ID
+  lecturer    User     @relation("LecturerConsultations", fields: [lecturerId], references: [id])
+  studentId   Int      // 學員 ID
+  student     User     @relation("StudentConsultations", fields: [studentId], references: [id])
+  type        String   // 諮詢類型名稱
+  datetime    DateTime // 預約時間
+  duration    Int      // 分鐘
+  format      String   // "online", "in-person"
+  status      String   @default("pending") // pending, confirmed, completed, cancelled
+  price       Decimal  @default(0)
+  notes       String?
+  slotId      Int?     // 關聯到 AvailableSlot
+  slot        AvailableSlot? @relation(fields: [slotId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 講師可預約時段
+model AvailableSlot {
+  id          Int      @id @default(autoincrement())
+  lecturerId  Int      // 講師 ID
+  lecturer    User     @relation("LecturerSlots", fields: [lecturerId], references: [id])
+  datetime    DateTime // 時段開始時間
+  duration    Int      @default(60) // 分鐘
+  type        String   @default("一對一諮詢") // 諮詢類型
+  price       Decimal  @default(0)
+  format      String   @default("online") // online, in-person, both
+  isBooked    Boolean  @default(false) // 是否已被預約
+  consultation Consultation[] // 關聯的預約
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// --- Phase 4: Advanced Architecture (Champion Bio + Mindvalley) ---
+
+// 組織關係 (Genealogy Tree for fast lookups)
+model AffiliateRelation {
+  userId      Int       @id // Link to User.id
+  uplinerId   Int       // Link to User.id (direct sponsor)
+  path        String    // Hierarchy path e.g., "/1/5/12"
+  generation  Int       // Generation level relative to root
+
+  user        User      @relation(fields: [userId], references: [id])
+}
+
+// 考核與學分紀錄 (Credit System)
+model CreditLog {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  amount      Int       // Points added/deducted
+  type        String    // COURSE_ATTENDANCE, EXAM_PASS, SALES_TARGET
+  proofId     String?   // External reference ID (e.g. Order ID context)
+  createdAt   DateTime  @default(now())
+}
+
+// 晉升審核 (Promotion Engine)
+model PromotionAudit {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  targetLevel String    // e.g. GOLD
+  status      String    // PENDING, APPROVED, REJECTED
+  conditions  String    // JSON string of snapshot data { "direct_recruits": 3 }
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}

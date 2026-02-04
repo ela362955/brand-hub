@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7天落地練習清單 (7-Day Grounding Practice)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Zen+Maru+Gothic:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #6B8E23;
+            /* Olive Drab */
+            --accent-color: #DAA520;
+            /* Golden Rod */
+            --bg-color: #FDFCF8;
+            --card-width: 300px;
+            --card-height: 500px;
+        }
+
+        body {
+            font-family: 'Zen Maru Gothic', 'Noto Serif TC', serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .print-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+        }
+
+        .card {
+            width: var(--card-width);
+            height: var(--card-height);
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #A8C66C 0%, #6B8E23 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(107, 142, 35, 0.3);
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .day-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #fff 0%, #FDFCF8 100%);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .section-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #444;
+            text-align: justify;
+        }
+
+        .mantra-box {
+            background-color: rgba(218, 165, 32, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .mantra-title {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mantra-text {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Decoration */
+        .leaf-decoration {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236B8E23'%3E%3Cpath d='M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="print-container">
+
+        <!-- Day 1 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 1</span>
+                <h2>呼吸歸位</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        設定早、中、晚 3 個鬧鐘。鬧鐘響時，停下手邊工作，做 <strong>3 次深呼吸</strong>。
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        把注意力放在「腳底板」，感覺妳穩穩地踩在地球上，與大地連結。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「我在這裡，我很安全。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 2</span>
+                <h2>覺察微小感受</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        洗澡時，專注感受水流過皮膚的溫度；吃飯時，專注咀嚼食物的味道。
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        不要滑手機，不要想明天。只感受「現在」這一刻的真實。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「我允許自己享受當下。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 3</span>
+                <h2>與大地連結</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        找草地或泥土，<strong>赤腳踩地</strong> 5 分鐘。如果不行，就去抱一棵大樹。
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        想像身體的廢氣透過腳底排給大地；大地回傳金色的能量給妳。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「大地母親支撐著我。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 4</span>
+                <h2>情緒命名</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        煩躁時，寫下：「我有情緒，我感覺現在很______（生氣/委屈/害怕）。」
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        不要批判它，只要「看見」並「命名」它，情緒就會開始消散。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「我看見妳了，沒關係的。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 5</span>
+                <h2>清理空間</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        整理妳的錢包，把發票收好，不用的卡片拿出來；或整理辦公桌一角。
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        外在的秩序會帶來內在的平靜。整理物品就是在整理能量。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「我釋放舊的，迎接豐盛。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 6</span>
+                <h2>看見豐盛</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        找出 3 件值得感恩的小事（好吃的早餐、有位子、陽光很美）。
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        豐盛不是「擁有很多」，而是「看見很多」。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「謝謝宇宙，我收到了。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+        <!-- Day 7 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="day-tag">Day 7</span>
+                <h2>自我對話</h2>
+            </div>
+            <div class="card-body">
+                <div class="section">
+                    <div class="section-title">✨ 今日任務</div>
+                    <div class="section-content">
+                        睡前照鏡子，對自己說：「這週妳辛苦了，我愛妳。」
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">🌿 心法</div>
+                    <div class="section-content">
+                        做自己最溫柔的陪伴者。這一週妳做得很好。
+                    </div>
+                </div>
+                <div class="mantra-box">
+                    <div class="mantra-title">靈魂咒語</div>
+                    <div class="mantra-text">「我是完整的，我是被愛的。」</div>
+                </div>
+                <div class="leaf-decoration"></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+{
+  "page": "Result",
+  "description": "Detailed analysis of the user's soul archetype",
+  "components": [
+    {
+      "name": "Circular Layout",
+      "description": "20 archetypes arranged in a specific order (King of Action at top)",
+      "interaction": "Highlight user's role, dim others"
+    },
+    {
+      "name": "Radar Chart",
+      "description": "Dynamic 5-axis chart showing element scores",
+      "dataSource": "Real-time quiz results (no fake data)"
+    },
+    {
+      "name": "Detailed Analysis",
+      "metrics": ["Self Awakening", "Social Impact", "Innovation"],
+      "content": "Personalized advice based on scores"
+    },
+    {
+      "name": "Action Buttons",
+      "options": ["Download Image", "Share Link", "Soul Compatibility", "Retake Quiz"]
+    }
+  ],
+  "dataHandling": {
+    "input": "URL params or localStorage",
+    "fallback": "Redirect to home if no data found",
+    "sharing": "URL includes encoded scores for accurate replication"
+  }
+}
